@@ -1,0 +1,32 @@
+version: '3.8'
+services:
+  dariyah-core:
+    build: ./services/dariyah-core
+    ports:
+      - "8001:8001"
+    env_file:
+      - .env
+  streamgod-presenceos:
+    build: ./services/streamgod-presenceos
+    ports:
+      - "8002:8002"
+    env_file:
+      - .env
+  frontend:
+    build: ./apps/frontend
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+  api:
+    build: ./src/api
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+  payment-service:
+    build: ./services/payment-service
+    ports:
+      - "8081:8080" # host 8081 -> container 8080 to avoid port clashes with api
+    env_file:
+      - .env
